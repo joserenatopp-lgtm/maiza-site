@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Maiza & José</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Montserrat:wght@300;500&display=swap" rel="stylesheet">
+<style>
+body{
+  margin:0;
+  font-family:Montserrat;
+  background:linear-gradient(120deg,#1e1e2f,#2b2b45);
+  color:white;
+  text-align:center;
+}
+section{padding:60px 20px;}
+h1,h2{font-family:'Playfair Display';}
+button{
+  padding:15px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff7aa2;
+  color:white;
+  font-size:18px;
+}
+.card{
+  max-width:700px;
+  margin:auto;
+  background:rgba(255,255,255,0.06);
+  border-radius:25px;
+  padding:30px;
+}
+.gallery img{
+  width:90%;
+  max-width:320px;
+  border-radius:20px;
+  margin:15px;
+}
+input[type=file]{
+  display:block;
+  margin:15px auto;
+  color:white;
+}
+footer{padding:40px;opacity:0.7;font-size:14px;}
+</style>
+</head>
+<body>
+
+<audio autoplay loop>
+<source src="https://dl.dropboxusercontent.com/s/2v8q5n8df1owc8v/OsAnjosCantam.mp3">
+</audio>
+
+<section>
+<h1>Maiza & José</h1>
+<h2>Nossa história começou em 01/01/2025</h2>
+<p>Há exatamente...</p>
+<h2 id="contador"></h2>
+<button onclick="document.getElementById('inicio').scrollIntoView({behavior:'smooth'})">
+Começar nossa história
+</button>
+</section>
+
+<section id="inicio" class="card">
+<h2>365 dias de nós</h2>
+<p>Amor, cuidado, parceria e escolha diária.</p>
+</section>
+
+<section class="card">
+<h2>Nossos Momentos</h2>
+<div class="gallery">
+<img src="./foto1.jpg">
+<img src="./foto2.jpg">
+<img src="./foto3.jpg">
+<img src="./foto4.jpg">
+<img src="./foto5.jpg">
+</div>
+
+
+</section>
+
+<section class="card">
+<h2>Minha carta pra você</h2>
+<p style="white-space:pre-line">
+Hoje a gente completa 1 ano… e eu fico pensando em como é doido perceber que, sem fazer barulho, você virou casa pra mim.
+Virou abrigo nos dias difíceis, riso nos dias leves e força nos dias em que eu achei que não ia dar conta.
+
+Obrigado por me escolher todos os dias.
+Obrigado por ter paciência com meus defeitos, por acreditar em mim quando nem eu mesmo acredito, por segurar minha mão quando eu tô quieto demais, cansado demais ou perdido demais.
+
+Você me ensinou que amor não é só sentir — é cuidar, respeitar, permanecer, aprender, crescer junto.
+Você me faz querer ser melhor, não por obrigação, mas porque você merece o melhor de mim.
+
+Nesse 1 ano, eu encontrei mais que uma namorada.
+Encontrei parceira, amiga, apoio, colo, lar.
+
+Que a gente continue escolhendo um ao outro, mesmo nos dias nublados.
+Que a gente continue rindo das bobagens, fazendo planos, construindo sonhos e fortalecendo o que a gente tem.
+
+Eu te amo.
+E te escolheria de novo.
+Hoje, amanhã e em todos os dias que ainda vêm.
+
+Feliz 1 ano pra nós. 🤍
+</p>
+</section>
+
+<section class="card">
+<h2>Eu prometo</h2>
+<p>
+Estar ao seu lado mesmo nos dias nublados<br>
+Cuidar do nosso amor<br>
+Te escolher todos os dias<br>
+Crescer com você<br>
+Construir sonhos ao seu lado
+</p>
+</section>
+
+<section>
+<h1>Maiza…</h1>
+<h2>Quer continuar escrevendo essa história comigo?</h2>
+<h2>Hoje. Amanhã. Sempre.</h2>
+</section>
+
+<footer>Feito com amor 🤍</footer>
+
+<script>
+const inicio = new Date("2025-01-01T00:00:00").getTime();
+setInterval(()=>{
+ const agora = new Date().getTime();
+ const dias = Math.floor((agora - inicio)/(1000*60*60*24));
+ document.getElementById("contador").innerHTML = dias + " dias de amor";
+},1000);
+
+function preview(input){
+ const file = input.files[0];
+ const reader = new FileReader();
+ reader.onload = e=>{
+   const img=document.createElement("img");
+   img.src=e.target.result;
+   input.replaceWith(img);
+ }
+ reader.readAsDataURL(file);
+}
+</script>
+
+</body>
+</html>
